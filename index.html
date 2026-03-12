@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tim Reboulet for Ladue School Board - Safe. Strong. Excellent. - Election April 7, 2026">
+    <meta name="theme-color" content="#003366">
+    <title>Tim Reboulet for Ladue School Board</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+           ROOT & VARIABLES
+           ======================================== */
+        :root {
+            --navy: #003366;
+            --navy-light: #004d99;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --medium-gray: #666666;
+            --dark-gray: #333333;
+            --gold: #d4af37;
+            --gold-light: #e8c547;
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-2xl: 4rem;
+            
+            --radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 51, 102, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 51, 102, 0.15);
+            
+            --transition: all 0.3s ease;
+        }
+        
+        /* ========================================
+           ACCESSIBILITY & RESET
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        /* Skip to main link for accessibility */
+        .skip-to-main {
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+            z-index: 999;
+        }
+        
+        .skip-to-main:focus {
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: var(--navy);
+            color: var(--white);
+            padding: var(--spacing-sm);
+            text-decoration: none;
+            z-index: 1000;
+        }
+        
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-serif);
+            color: var(--navy);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 3rem;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: var(--spacing-md);
+            color: var(--medium-gray);
+        }
+        
+        a {
+            color: var(--navy);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--gold);
+        }
+        
+        button {
+            font-family: var(--font-sans);
+        }
+        
+        /* ========================================
+           BUTTONS
+           ======================================== */
+        .btn {
+            display: inline-block;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background-color: var(--gold);
+            color: var(--navy);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-primary:focus {
+            outline: 2px solid var(--navy);
+            outline-offset: 2px;
+        }
+        
+        .btn-secondary {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--navy-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary:focus {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+        
+        /* ========================================
+           NAVIGATION
+           ======================================== */
+        header {
+            background-color: var(--white);
+            border-bottom: 2px solid var(--light-gray);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-md) var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+        
+        .nav-links a {
+            font-weight: 500;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius);
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+            background-color: var(--light-gray);
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        /* ========================================
+           SECTIONS
+           ======================================== */
+        section {
+            padding: var(--spacing-2xl) var(--spacing-lg);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-centered {
+            text-align: center;
+            padding: var(--spacing-2xl) var(--spacing-lg);
+        }
+        
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-2xl);
+            align-items: center;
+        }
+        
+        .hero-text h1 {
+            color: var(--gold);
+            font-size: 3.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .hero-tagline {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-lg);
+            color: var(--gold-light);
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-lg);
+            color: var(--white);
+            line-height: 1.8;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .hero-image {
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius);
+            border: 4px solid var(--gold);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .placeholder-image {
+            background-color: var(--light-gray);
+            border: 2px dashed var(--medium-gray);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--medium-gray);
+            font-style: italic;
+            min-height: 400px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+            
+            .hero-cta {
+                justify-content: center;
+            }
+        }
+        
+        /* ========================================
+           ABOUT SECTION
+           ======================================== */
+        .about {
+            background-color: var(--light-gray);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-2xl);
+            align-items: center;
+        }
+        
+        .about-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .about-text h2 {
+            color: var(--navy);
+        }
+        
+        .about-text p {
+            line-height: 1.8;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .credentials {
+            background-color: var(--white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius);
+            border-left: 4px solid var(--gold);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .credentials h3 {
+            color: var(--navy);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .credentials ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .credentials li {
+            padding: var(--spacing-xs) 0;
+            color: var(--medium-gray);
+            padding-left: var(--spacing-md);
+            position: relative;
+        }
+        
+        .credentials li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ========================================
+           PRIORITIES SECTION
+           ======================================== */
+        .priorities {
+            background-color: var(--white);
+        }
+        
+        .priorities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+        
+        .priority-card {
+            background-color: var(--light-gray);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--gold);
+        }
+        
+        .priority-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .priority-card h3 {
+            color: var(--navy);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .priority-card p {
+            color: var(--medium-gray);
+            line-height: 1.8;
+        }
+        
+        .priority-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        /* ========================================
+           WHY TIM SECTION
+           ======================================== */
+        .why-tim {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: var(--spacing-2xl) var(--spacing-lg);
+        }
+        
+        .why-tim h2 {
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .differentiators {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .differentiator {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius);
+            border: 2px solid var(--gold);
+            transition: var(--transition);
+        }
+        
+        .differentiator:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+            transform: scale(1.05);
+        }
+        
+        .differentiator h3 {
+            color: var(--gold);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .differentiator p {
+            color: var(--white);
+        }
+        
+        /* ========================================
+           EVENT SECTION
+           ======================================== */
+        .event {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            text-align: center;
+        }
+        
+        .event h2 {
+            color: var(--navy);
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .event-details {
+            background-color: var(--white);
+            max-width: 600px;
+            margin: var(--spacing-xl) auto;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .event-date {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .event-time {
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .event-location {
+            font-size: 1.1rem;
+            color: var(--medium-gray);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .event-description {
+            color: var(--medium-gray);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        /* ========================================
+           FOOTER
+           ======================================== */
+        footer {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            text-align: center;
+            border-top: 4px solid var(--gold);
+        }
+        
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .footer-contact {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .footer-contact h3 {
+            color: var(--gold);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .footer-contact a {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        .footer-contact a:hover {
+            color: var(--gold-light);
+        }
+        
+        .footer-disclaimer {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin: var(--spacing-lg) 0;
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(212, 175, 55, 0.5);
+        }
+        
+        .vote-date {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .footer-social {
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .footer-social a {
+            display: inline-block;
+            margin: 0 var(--spacing-sm);
+            color: var(--gold);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .footer-social a:hover {
+            color: var(--gold-light);
+        }
+        
+        /* ========================================
+           RESPONSIVE ADJUSTMENTS
+           ======================================== */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: var(--spacing-xl) var(--spacing-md);
+            }
+            
+            .priorities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .differentiators {
+                grid-template-columns: 1fr;
+            }
+            
+            .placeholder-image {
+                min-height: 250px;
+            }
+        }
+        
+        /* ========================================
+           PRINT STYLES
+           ======================================== */
+        @media print {
+            header {
+                position: static;
+            }
+            
+            .btn {
+                display: none;
+            }
+            
+            .hero-cta {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-main">Skip to main content</a>
+    
+    <!-- HEADER / NAVIGATION -->
+    <header>
+        <nav>
+            <div class="logo">Tim Reboulet</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#priorities">Priorities</a></li>
+                <li><a href="#why-tim">Why Tim</a></li>
+                <li><a href="#event">Event</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main id="main-content">
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Tim Reboulet</h1>
+                    <p class="hero-tagline">Safe. Strong. Excellent.</p>
+                    <p class="hero-description">
+                        With 22 years protecting our nation and experience leading safety for Ladue schools, Tim brings presidential-level crisis management to our board.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#event" class="btn btn-primary">Learn More</a>
+                        <a href="#contact" class="btn btn-secondary">Vote April 7</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="tim-headshot.jpg" alt="Tim Reboulet - Candidate for Ladue School Board" style="width: 100%; border-radius: 12px; object-fit: cover;">
+                </div>
+            </div>
+        </section>
+        
+        <!-- ABOUT SECTION -->
+        <section class="about" id="about">
+            <div class="container">
+                <h2>Meet Tim</h2>
+                <div class="about-content">
+                    <div class="about-image">
+                        <div class="placeholder-image" style="min-height: 500px;">
+                            <!-- PLACEHOLDER: Replace with family photo -->
+                            <div style="text-align: center;">
+                                <div style="font-size: 3rem; margin-bottom: 10px;">👨‍👩‍👧‍👦</div>
+                                <p>Family Photo</p>
+                                <p style="font-size: 0.9rem; margin-top: 5px;">(Replace with Tim and family photo)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <p>
+                            Timothy Reboulet is a community-focused security executive with three decades of experience in public safety, risk management, and strategic crisis response. He began his career as a St. Louis County Police Officer, developing a deep respect for community policing, trust, and service. He subsequently spent 22 years with the United States Secret Service as a Special Agent in the Presidential Protective Division serving five sitting Presidents and planning National Special Security Events.
+                        </p>
+                        <p>
+                            Most recently, Tim led Safety and Security for the Ladue School District, where he managed the development of practical, student-centered safety frameworks that balanced preparedness with a positive school culture. His approach emphasized collaboration with educators, parents, local first responders, and community partners to ensure schools remained welcoming, supportive environments. Tim is currently the Chief Strategy Officer for M6 Global Defense with a core vertical focus on K-12 security.
+                        </p>
+                        <p>
+                            A graduate of the University of Missouri–Columbia, Tim serves as a special advisor to the National Council on School Safety Board as well as serving on various Boards throughout the St. Louis region. He and his wife, Whitney Gulick Reboulet, have three children aged 13, 11 and 7, and are long-term residents of Ladue.
+                        </p>
+                        <div class="credentials">
+                            <h3>Experience & Credentials</h3>
+                            <ul>
+                                <li>22-Year Secret Service Special Agent (Protected 5 U.S. Presidents)</li>
+                                <li>Former St. Louis County Police Officer</li>
+                                <li>Director of Safety & Security, Ladue School District</li>
+                                <li>Chief Strategy Officer, M6 Global Defense (K-12 Focus)</li>
+                                <li>Special Advisor, National Council on School Safety Board</li>
+                                <li>University of Missouri–Columbia Graduate</li>
+                                <li>Ladue Resident & Parent of 3 Children</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- PRIORITIES SECTION -->
+        <section class="priorities" id="priorities">
+            <div class="container section-centered">
+                <h2>Three Pillars for Ladue's Future</h2>
+                <p style="font-size: 1.1rem; max-width: 700px; margin: 0 auto var(--spacing-xl);">
+                    Tim's vision rests on three commitments that make Ladue schools exceptional for every student.
+                </p>
+                <div class="priorities-grid">
+                    <div class="priority-card">
+                        <div class="priority-icon">🎓</div>
+                        <h3>Academic Excellence</h3>
+                        <p>
+                            Maintaining rigorous standards, investing in high-quality curriculum, and supporting our educators so they can deliver exceptional learning experiences. Recruiting and retaining talented staff while thoughtfully integrating new technologies to enhance learning.
+                        </p>
+                    </div>
+                    <div class="priority-card">
+                        <div class="priority-icon">🛡️</div>
+                        <h3>Safe & Secure Schools</h3>
+                        <p>
+                            Advocating for proactive safety measures, robust support systems, and mental health resources as part of a comprehensive approach to student well-being. Creating learning environments where every student feels secure, supported, and ready to thrive.
+                        </p>
+                    </div>
+                    <div class="priority-card">
+                        <div class="priority-icon">🤝</div>
+                        <h3>Community Engagement</h3>
+                        <p>
+                            Fostering transparency in board operations, encouraging active community participation in decision-making, and using data-driven strategies to guide actions. Ensuring Ladue remains a district families are proud to support.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- WHY TIM SECTION -->
+        <section class="why-tim" id="why-tim">
+            <div class="container section-centered">
+                <h2>Why Tim?</h2>
+                <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto var(--spacing-xl); color: var(--white);">
+                    Unlike other candidates, Tim brings unmatched experience and proven leadership to the Ladue School Board.
+                </p>
+                <div class="differentiators">
+                    <div class="differentiator">
+                        <h3>🏛️ Presidential-Level Crisis Management</h3>
+                        <p>
+                            22 years protecting five U.S. Presidents. Tim has managed high-stakes threats, security protocols, and emergency response at the highest level—skills directly applicable to school safety.
+                        </p>
+                    </div>
+                    <div class="differentiator">
+                        <h3>📋 Direct District Experience</h3>
+                        <p>
+                            Tim led Safety and Security for Ladue Schools. He understands our budget, our students, our facilities, and our community challenges—not as an outsider, but as an insider who cares.
+                        </p>
+                    </div>
+                    <div class="differentiator">
+                        <h3>👨‍👩‍👧‍👦 Invested Local Parent</h3>
+                        <p>
+                            Tim's three children attend Ladue Schools. He's not running for a title—he's running because his kids' future depends on our schools' success. His values are aligned with yours.
+                        </p>
+                    </div>
+                    <div class="differentiator">
+                        <h3>🔒 Trusted Leader</h3>
+                        <p>
+                            Vetted by the Secret Service, respected in law enforcement, and known in the Ladue community. Tim's integrity and competence are beyond question.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- EVENT SECTION -->
+        <section class="event" id="event">
+            <div class="container section-centered">
+                <h2>Meet the Candidates Night</h2>
+                <p style="font-size: 1.1rem; color: var(--navy); margin-bottom: var(--spacing-lg);">
+                    Get to know Tim in person and ask your questions directly.
+                </p>
+                <div class="event-details">
+                    <div class="event-date">📅 Sunday, March 30, 2026</div>
+                    <div class="event-time">⏰ 6:00 PM</div>
+                    <div class="event-location">📍 Ladue High School</div>
+                    <div class="event-description">
+                        <p>
+                            Join us for an evening to meet all school board candidates. Hear from each candidate about their vision for academic excellence, school safety, and community engagement. This is your opportunity to ask questions and make an informed decision before the April 7 election.
+                        </p>
+                        <p style="font-weight: 600; color: var(--navy); margin-top: var(--spacing-lg);">
+                            <strong>Light refreshments served.</strong> All Ladue families and community members welcome.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="vote-date">🗳️ Election Day: Tuesday, April 7, 2026</div>
+            
+            <div class="footer-contact">
+                <h3>Questions or Support?</h3>
+                <p>
+                    <a href="mailto:info@timreboulet.com">info@timreboulet.com</a>
+                </p>
+            </div>
+            
+            <div class="footer-social">
+                <!-- Add social links if available -->
+                <!-- <a href="#">Facebook</a> -->
+                <!-- <a href="#">Twitter</a> -->
+            </div>
+            
+            <div class="footer-disclaimer">
+                <p>
+                    <strong>Paid for by Tim Reboulet for Ladue School Board.</strong> <br>
+                    This website is authorized by the candidate. Not authorized by any other candidate or committee.
+                </p>
+                <p style="margin-top: var(--spacing-md); font-size: 0.85rem;">
+                    © 2026 Tim Reboulet. All rights reserved. | <a href="#about">About Tim</a> | <a href="#priorities">Priorities</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
